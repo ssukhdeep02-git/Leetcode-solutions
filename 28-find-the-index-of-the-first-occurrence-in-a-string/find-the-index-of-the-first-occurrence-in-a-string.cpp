@@ -8,29 +8,19 @@ public:
         if(m==0)
         return 0;
 
-        for(int i=0; i<=n-m; i++)
+        for(int i=0; i<n; i++)
         {
-            int k = i;
-            if(haystack[k] == needle[0])
+            for(int j=0; j<m; j++)
             {
-                k++;
-                int j=1;
-
-                if(j==m)
-                return i;
-
-                while(k<n && j<m && haystack[k] == needle[j])
+                if(needle[j] != haystack[i+j])
                 {
-                    k++;
-                    j++;
-
-                    if(j==m)
-                    {
-                        return i;
-                    }
+                    break;
                 }
+                
+                if(j==m-1)
+                return i;
             }
         }
-        return ans;
+        return -1;
     }
 };
