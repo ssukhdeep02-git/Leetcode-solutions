@@ -12,7 +12,7 @@ public:
 
             if(s[j] == c) j++;
 
-            if(i == n || j == n) return true;
+            if(i == n) return true;
         }
         //no matched subsequence even after one replacement
         return false;
